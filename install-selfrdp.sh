@@ -201,6 +201,8 @@ EOF
 
 # nginx 設定はリポジトリのファイルを symlink で参照 (git pull がそのまま反映される)
 ln -sfn "$SR_APP_DIR/selfrdp-nginx.conf" /etc/nginx/conf.d/selfrdp.conf
+# Ubuntu 既定サイト (80番) は不要なので無効化する
+rm -f /etc/nginx/sites-enabled/default
 nginx -t
 
 systemctl daemon-reload
