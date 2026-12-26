@@ -189,9 +189,13 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+User=root
 WorkingDirectory=$SR_APP_DIR
 Environment=SELFRDP_API_PORT=$SR_API_PORT
 ExecStart=/usr/bin/python3 $SR_APP_DIR/selfrdp-control.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
 Restart=always
 RestartSec=3
 
